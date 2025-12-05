@@ -1,0 +1,19 @@
+@model EmployeeViewModel
+
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0">
+            <i class="bi bi-info-circle"></i> Employee Information
+        </h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Employee ID:</strong> @Model.Id</p>
+        <p><strong>Full Name:</strong> @Model.FullName</p>
+        <p><strong>Status:</strong> <employee-status is-active="@Model.IsActive" /></p>
+        <p><strong>Created:</strong> @Model.CreatedAt.ToString("yyyy-MM-dd")</p>
+        @if (Model.UpdatedAt.HasValue)
+        {
+            <p><strong>Last Updated:</strong> @Model.UpdatedAt.Value.ToString("yyyy-MM-dd")</p>
+        }
+    </div>
+</div>

@@ -1,0 +1,46 @@
+@model EmployeeViewModel
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+<h1 class="text-danger">
+    <i class="bi bi-exclamation-triangle-fill"></i> Delete Employee
+</h1>
+
+<h3>Are you sure you want to deactivate this employee?</h3>
+
+<div class="card mt-4">
+    <div class="card-header bg-warning">
+        <h4 class="mb-0">@Model.FullName</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Department</dt>
+            <dd class="col-sm-9">@Model.Department</dd>
+
+            <dt class="col-sm-3">Position</dt>
+            <dd class="col-sm-9">@Model.Position</dd>
+
+            <dt class="col-sm-3">Hire Date</dt>
+            <dd class="col-sm-9">@Model.HireDate.ToString("yyyy-MM-dd")</dd>
+        </dl>
+
+        <div class="alert alert-warning">
+            <i class="bi bi-info-circle"></i> 
+            <strong>Note:</strong> This will deactivate the employee record. The employee can be reactivated later if needed.
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Confirm Delete
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Cancel
+            </a>
+        </form>
+    </div>
+</div>

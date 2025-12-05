@@ -1,0 +1,119 @@
+@model EmployeeListViewModel
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>
+        <i class="bi bi-people-fill"></i> Employees
+    </h1>
+    <a asp-action="Create" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Create New Employee
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3">
+            <div class="col-md-5">
+                <label for="searchTerm" class="form-label">Search</label>
+                <input type="text" class="form-control" id="searchTerm" name="searchTerm" 
+                       value="@Model.SearchTerm" placeholder="Search by name, email, department...">
+            </div>
+            <div class="col-md-3">
+                <label for="department" class="form-label">Department</label>
+                <input type="text" class="form-control" id="department" name="department" 
+                       value="@Model.Department" placeholder="Filter by department">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label d-block">&nbsp;</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="includeInactive" 
+                           name="includeInactive" value="true" @(Model.IncludeInactive ? "checked" : "")>
+                    <label class="form-check-label" for="includeInactive">
+                        Include Inactive
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label d-block">&nbsp;</label>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <strong>Total Employees: @Model.TotalCount</strong>
+    </div>
+    <div class="card-body">
+        @if (Model.Employees.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Position</th>
+                            <th>Salary</th>
+                            <th>Hire Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var employee in Model.Employees)
+                        {
+                            <tr class="@(!employee.IsActive ? "table-secondary" : "")">
+                                <td>
+                                    <strong>@employee.FullName</strong>
+                                </td>
+                                <td>
+                                    <a href="mailto:@employee.Email">@employee.Email</a>
+                                </td>
+                                <td>@employee.Department</td>
+                                <td>@employee.Position</td>
+                                <td>@employee.Salary.ToString("C")</td>
+                                <td>@employee.HireDate.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    <employee-status is-active="@employee.IsActive" />
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Details" asp-route-id="@employee.Id" 
+                                           class="btn btn-sm btn-info" title="Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@employee.Id" 
+                                           class="btn btn-sm btn-warning" title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@employee.Id" 
+                                           class="btn btn-sm btn-danger" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i> No employees found.
+                @if (!string.IsNullOrEmpty(Model.SearchTerm) || !string.IsNullOrEmpty(Model.Department))
+                {
+                    <a asp-action="Index" class="alert-link">Clear filters</a>
+                }
+            </div>
+        }
+    </div>
+</div>

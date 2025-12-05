@@ -1,0 +1,76 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Employee Management System</h1>
+    <p class="lead">Welcome to the Employee Management System</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-people-fill"></i> Manage Employees
+                </h5>
+                <p class="card-text">View, add, edit, and manage employee records.</p>
+                <a asp-controller="Employees" asp-action="Index" class="btn btn-primary">
+                    Go to Employees
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-person-plus-fill"></i> Add Employee
+                </h5>
+                <p class="card-text">Add a new employee to the system.</p>
+                <a asp-controller="Employees" asp-action="Create" class="btn btn-success">
+                    Create New
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-search"></i> Search
+                </h5>
+                <p class="card-text">Search for employees by name, email, or department.</p>
+                <a asp-controller="Employees" asp-action="Index" class="btn btn-info">
+                    Search Employees
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-5">
+    <h3>Features</h3>
+    <ul class="list-group">
+        <li class="list-group-item">
+            <i class="bi bi-check-circle-fill text-success"></i> Complete CRUD operations
+        </li>
+        <li class="list-group-item">
+            <i class="bi bi-check-circle-fill text-success"></i> Form validation (client & server-side)
+        </li>
+        <li class="list-group-item">
+            <i class="bi bi-check-circle-fill text-success"></i> Repository pattern implementation
+        </li>
+        <li class="list-group-item">
+            <i class="bi bi-check-circle-fill text-success"></i> MVC tag helpers
+        </li>
+        <li class="list-group-item">
+            <i class="bi bi-check-circle-fill text-success"></i> Custom tag helpers
+        </li>
+        <li class="list-group-item">
+            <i class="bi bi-check-circle-fill text-success"></i> Partial views & layout pages
+        </li>
+    </ul>
+</div>
